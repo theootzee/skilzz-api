@@ -2,17 +2,18 @@
 
 namespace App\Http\Controllers\Api\Auth;
 
+use App\Contracts\AuthServiceInterface;
+use App\Http\Controllers\Controller;
 use App\Http\Requests\Auth\LoginRequest;
 use App\Http\Resources\UserResource;
-use App\Contracts\AuthServiceInterface;
 use Illuminate\Auth\AuthenticationException;
 use Illuminate\Http\JsonResponse;
 
-class LoginController
+class LoginController extends Controller
 {
     public function __construct(private readonly AuthServiceInterface $authService) {}
 
-    public function __invoke(LoginRequest $request): JsonResponse
+    public function login(LoginRequest $request): JsonResponse
     {
         try {
             $result = $this->authService->login($request->validated());

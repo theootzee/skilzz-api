@@ -3,15 +3,16 @@
 namespace App\Http\Controllers\Api\Auth;
 
 use App\Contracts\LoggingServiceInterface;
+use App\Http\Controllers\Controller;
 use App\Http\Requests\Auth\SetPasswordRequest;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Support\Facades\Password;
 
-class SetPasswordController
+class SetPasswordController extends Controller
 {
     public function __construct(private readonly LoggingServiceInterface $logger) {}
 
-    public function __invoke(SetPasswordRequest $request): JsonResponse
+    public function setPassword(SetPasswordRequest $request): JsonResponse
     {
         $status = Password::broker()->reset(
             $request->only('email', 'password', 'password_confirmation', 'token'),
