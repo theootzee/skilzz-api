@@ -14,12 +14,12 @@ class UpdateQuizRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'title'       => ['sometimes', 'string', 'max:255'],
+            'title' => ['sometimes', 'string', 'max:255'],
             'description' => ['nullable', 'string'],
             'category_id' => ['nullable', 'exists:categories,id'],
-            'is_active'   => ['boolean'],
-            'time_limit'  => ['nullable', 'integer', 'min:1'],
-            'pass_score'  => ['integer', 'min:0'],
+            'is_active' => ['boolean'],
+            'time_limit' => ['nullable', 'integer', 'min:1'],
+            'pass_score' => ['integer', 'min:0'],
         ];
     }
 }

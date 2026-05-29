@@ -14,14 +14,14 @@ class UpdateQuestionRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'question_text'         => ['sometimes', 'string'],
-            'type'                  => ['sometimes', 'in:single,multiple'],
-            'points'                => ['integer', 'min:1'],
-            'order'                 => ['integer', 'min:0'],
-            'answers'               => ['sometimes', 'array', 'min:2'],
+            'question_text' => ['sometimes', 'string'],
+            'type' => ['sometimes', 'in:single,multiple'],
+            'points' => ['integer', 'min:1'],
+            'order' => ['integer', 'min:0'],
+            'answers' => ['sometimes', 'array', 'min:2'],
             'answers.*.answer_text' => ['required_with:answers', 'string'],
-            'answers.*.is_correct'  => ['required_with:answers', 'boolean'],
-            'answers.*.order'       => ['integer', 'min:0'],
+            'answers.*.is_correct' => ['required_with:answers', 'boolean'],
+            'answers.*.order' => ['integer', 'min:0'],
         ];
     }
 }

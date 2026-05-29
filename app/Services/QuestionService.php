@@ -13,16 +13,16 @@ class QuestionService implements QuestionServiceInterface
     {
         $question = $quiz->questions()->create([
             'question_text' => $data['question_text'],
-            'type'          => $data['type'] ?? 'single',
-            'points'        => $data['points'] ?? 1,
-            'order'         => $data['order'] ?? ($quiz->questions()->max('order') + 1),
+            'type' => $data['type'] ?? 'single',
+            'points' => $data['points'] ?? 1,
+            'order' => $data['order'] ?? ($quiz->questions()->max('order') + 1),
         ]);
 
         foreach ($data['answers'] ?? [] as $index => $answerData) {
             $question->answers()->create([
                 'answer_text' => $answerData['answer_text'],
-                'is_correct'  => $answerData['is_correct'] ?? false,
-                'order'       => $answerData['order'] ?? $index,
+                'is_correct' => $answerData['is_correct'] ?? false,
+                'order' => $answerData['order'] ?? $index,
             ]);
         }
 
@@ -33,9 +33,9 @@ class QuestionService implements QuestionServiceInterface
     {
         $question->update([
             'question_text' => $data['question_text'] ?? $question->question_text,
-            'type'          => $data['type'] ?? $question->type,
-            'points'        => $data['points'] ?? $question->points,
-            'order'         => $data['order'] ?? $question->order,
+            'type' => $data['type'] ?? $question->type,
+            'points' => $data['points'] ?? $question->points,
+            'order' => $data['order'] ?? $question->order,
         ]);
 
         if (isset($data['answers'])) {
@@ -44,8 +44,8 @@ class QuestionService implements QuestionServiceInterface
             foreach ($data['answers'] as $index => $answerData) {
                 $question->answers()->create([
                     'answer_text' => $answerData['answer_text'],
-                    'is_correct'  => $answerData['is_correct'] ?? false,
-                    'order'       => $answerData['order'] ?? $index,
+                    'is_correct' => $answerData['is_correct'] ?? false,
+                    'order' => $answerData['order'] ?? $index,
                 ]);
             }
         }

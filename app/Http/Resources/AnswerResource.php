@@ -12,11 +12,11 @@ class AnswerResource extends JsonResource
         $user = $request->user();
 
         return [
-            'id'          => $this->id,
+            'id' => $this->id,
             'answer_text' => $this->answer_text,
-            'order'       => $this->order,
+            'order' => $this->order,
             // Only reveal correctness to admin/tester managing the quiz — never during a quiz attempt
-            'is_correct'  => $this->when(
+            'is_correct' => $this->when(
                 $user && ($user->isAdmin() || $user->isTester()),
                 $this->is_correct
             ),

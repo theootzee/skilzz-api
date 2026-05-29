@@ -9,7 +9,12 @@ use Illuminate\Database\Eloquent\Collection;
 
 class CategoryService implements CategoryServiceInterface
 {
-    public function __construct(private readonly LoggingServiceInterface $logger) {}
+    private readonly LoggingServiceInterface $logger;
+
+    public function __construct(LoggingServiceInterface $logger)
+    {
+        $this->logger = $logger;
+    }
 
     public function all(): Collection
     {
@@ -39,7 +44,7 @@ class CategoryService implements CategoryServiceInterface
     {
         $this->logger->log('category.deleted', auth()->user(), null, [
             'category_id' => $category->id,
-            'name'        => $category->name,
+            'name' => $category->name,
         ]);
 
         $category->delete();

@@ -9,7 +9,12 @@ use Illuminate\Http\Request;
 
 class LogoutController extends Controller
 {
-    public function __construct(private readonly AuthServiceInterface $authService) {}
+    private readonly AuthServiceInterface $authService;
+
+    public function __construct(AuthServiceInterface $authService)
+    {
+        $this->authService = $authService;
+    }
 
     public function logout(Request $request): JsonResponse
     {

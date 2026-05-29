@@ -47,6 +47,7 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::prefix('admin')->group(function () {
         Route::get('stats', [StatsController::class,      'stats']);
         Route::get('logs',  [ActivityLogController::class, 'index']);
+        Route::patch('users/{user}/block', [UserController::class, 'block']);
         Route::apiResource('users', UserController::class)->except(['show']);
     });
 });

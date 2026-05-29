@@ -12,7 +12,7 @@ class ActivityLogController extends Controller
 {
     public function index(Request $request): JsonResponse
     {
-        $request->user()->can('view-admin-panel') || abort(403);
+        $request->user()->can('manage-users') || abort(403);
 
         $logs = ActivityLog::query()
             ->with('user:id,first_name,last_name,email')

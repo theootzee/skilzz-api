@@ -13,7 +13,12 @@ use Illuminate\Http\Request;
 
 class CategoryController extends Controller
 {
-    public function __construct(private readonly CategoryServiceInterface $categoryService) {}
+    private readonly CategoryServiceInterface $categoryService;
+
+    public function __construct(CategoryServiceInterface $categoryService)
+    {
+        $this->categoryService = $categoryService;
+    }
 
     public function index(): JsonResponse
     {

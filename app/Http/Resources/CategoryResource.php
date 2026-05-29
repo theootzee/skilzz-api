@@ -10,10 +10,10 @@ class CategoryResource extends JsonResource
     public function toArray(Request $request): array
     {
         return [
-            'id'           => $this->id,
-            'name'         => $this->name,
-            'slug'         => $this->slug,
-            'description'  => $this->description,
+            'id' => $this->id,
+            'name' => $this->name,
+            'slug' => $this->slug,
+            'description' => $this->description,
             'quizzes_count'=> $this->when(isset($this->quizzes_count), $this->quizzes_count),
         ];
     }

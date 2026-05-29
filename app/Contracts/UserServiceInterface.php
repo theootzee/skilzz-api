@@ -13,5 +13,7 @@ interface UserServiceInterface
 
     public function update(User $user, array $data): User;
 
+    public function setBlocked(User $user, bool $blocked): User;
+
     public function delete(User $user): void;
 }

@@ -23,7 +23,8 @@ class User extends Authenticatable
     {
         return [
             'email_verified_at' => 'datetime',
-            'password'          => 'hashed',
+            'blocked_at' => 'datetime',
+            'password' => 'hashed',
         ];
     }
 
@@ -45,6 +46,11 @@ class User extends Authenticatable
     public function isCustomer(): bool
     {
         return $this->role === 'customer';
+    }
+
+    public function isBlocked(): bool
+    {
+        return $this->blocked_at !== null;
     }
 
     public function quizzes(): HasMany

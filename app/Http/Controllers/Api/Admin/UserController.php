@@ -13,7 +13,12 @@ use Illuminate\Http\Request;
 
 class UserController extends Controller
 {
-    public function __construct(private readonly UserServiceInterface $userService) {}
+    private readonly UserServiceInterface $userService;
+
+    public function __construct(UserServiceInterface $userService)
+    {
+        $this->userService = $userService;
+    }
 
     public function index(Request $request): JsonResponse
     {
@@ -34,6 +39,20 @@ class UserController extends Controller
     public function update(UpdateUserRequest $request, User $user): JsonResponse
     {
         $updated = $this->userService->update($user, $request->validated());
+
+        return response()->json(new UserResource($updated));
+    }
+
+    public function block(Request $request, User $user): JsonResponse
+    {
+        $request->user()->can('manage-users') || abort(403);
+
+        if ($request->user()->id === $user->id) {
+            return response()->json(['message' => 'Cannot block your own account.'], 422);
+        }
+
+        $blocked = $user->blocked_at === null;
+        $updated = $this->userService->setBlocked($user, $blocked);
 
         return response()->json(new UserResource($updated));
     }

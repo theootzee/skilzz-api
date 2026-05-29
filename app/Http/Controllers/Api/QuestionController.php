@@ -14,7 +14,12 @@ use Illuminate\Http\Request;
 
 class QuestionController extends Controller
 {
-    public function __construct(private readonly QuestionServiceInterface $questionService) {}
+    private readonly QuestionServiceInterface $questionService;
+
+    public function __construct(QuestionServiceInterface $questionService)
+    {
+        $this->questionService = $questionService;
+    }
 
     public function store(StoreQuestionRequest $request, Quiz $quiz): JsonResponse
     {

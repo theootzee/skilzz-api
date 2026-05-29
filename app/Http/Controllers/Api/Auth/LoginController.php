@@ -11,18 +11,24 @@ use Illuminate\Http\JsonResponse;
 
 class LoginController extends Controller
 {
-    public function __construct(private readonly AuthServiceInterface $authService) {}
+    private readonly AuthServiceInterface $authService;
+
+    public function __construct(AuthServiceInterface $authService)
+    {
+        $this->authService = $authService;
+    }
 
     public function login(LoginRequest $request): JsonResponse
     {
         try {
             $result = $this->authService->login($request->validated());
-        } catch (AuthenticationException) {
-            return response()->json(['message' => 'Invalid credentials.'], 401);
+        }
+        catch (AuthenticationException $e) {
+            return response()->json(['message' => $e->getMessage()], 401);
         }
 
         return response()->json([
-            'user'  => new UserResource($result['user']),
+            'user' => new UserResource($result['user']),
             'token' => $result['token'],
         ]);
     }

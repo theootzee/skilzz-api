@@ -17,9 +17,9 @@ class UpdateUserRequest extends FormRequest
 
         return [
             'first_name' => ['sometimes', 'string', 'max:100'],
-            'last_name'  => ['sometimes', 'string', 'max:100'],
-            'email'      => ['sometimes', 'email', 'unique:users,email,' . $userId],
-            'role'       => ['sometimes', 'in:admin,tester,customer'],
+            'last_name' => ['sometimes', 'string', 'max:100'],
+            'email' => ['sometimes', 'email', 'unique:users,email,' . $userId],
+            'role' => ['sometimes', 'in:admin,tester,customer'],
         ];
     }
 }

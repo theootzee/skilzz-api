@@ -14,14 +14,14 @@ class StoreQuestionRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'question_text'         => ['required', 'string'],
-            'type'                  => ['required', 'in:single,multiple'],
-            'points'                => ['integer', 'min:1'],
-            'order'                 => ['integer', 'min:0'],
-            'answers'               => ['required', 'array', 'min:2'],
+            'question_text' => ['required', 'string'],
+            'type' => ['required', 'in:single,multiple'],
+            'points' => ['integer', 'min:1'],
+            'order' => ['integer', 'min:0'],
+            'answers' => ['required', 'array', 'min:2'],
             'answers.*.answer_text' => ['required', 'string'],
-            'answers.*.is_correct'  => ['required', 'boolean'],
-            'answers.*.order'       => ['integer', 'min:0'],
+            'answers.*.is_correct' => ['required', 'boolean'],
+            'answers.*.order' => ['integer', 'min:0'],
         ];
     }
 

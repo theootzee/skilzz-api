@@ -10,7 +10,12 @@ use Illuminate\Support\Facades\Auth;
 
 class AuthService implements AuthServiceInterface
 {
-    public function __construct(private readonly LoggingServiceInterface $logger) {}
+    private readonly LoggingServiceInterface $logger;
+
+    public function __construct(LoggingServiceInterface $logger)
+    {
+        $this->logger = $logger;
+    }
 
     public function login(array $credentials): array
     {
@@ -20,6 +25,12 @@ class AuthService implements AuthServiceInterface
 
         /** @var User $user */
         $user = Auth::user();
+
+        if ($user->isBlocked()) {
+            Auth::logout();
+            throw new AuthenticationException('Your account has been blocked.');
+        }
+
         $user->tokens()->delete();
         $token = $user->createToken('api-token')->plainTextToken;
 

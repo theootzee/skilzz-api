@@ -10,7 +10,12 @@ use Illuminate\Pagination\LengthAwarePaginator;
 
 class QuizService implements QuizServiceInterface
 {
-    public function __construct(private readonly LoggingServiceInterface $logger) {}
+    private readonly LoggingServiceInterface $logger;
+
+    public function __construct(LoggingServiceInterface $logger)
+    {
+        $this->logger = $logger;
+    }
 
     public function paginateActive(int $perPage = 12, ?int $categoryId = null): LengthAwarePaginator
     {
@@ -50,13 +55,13 @@ class QuizService implements QuizServiceInterface
     public function create(User $creator, array $data): Quiz
     {
         $quiz = Quiz::create([
-            'created_by'  => $creator->id,
+            'created_by' => $creator->id,
             'category_id' => $data['category_id'] ?? null,
-            'title'       => $data['title'],
+            'title' => $data['title'],
             'description' => $data['description'] ?? null,
-            'is_active'   => $data['is_active'] ?? true,
-            'time_limit'  => $data['time_limit'] ?? null,
-            'pass_score'  => $data['pass_score'] ?? 1,
+            'is_active' => $data['is_active'] ?? true,
+            'time_limit' => $data['time_limit'] ?? null,
+            'pass_score' => $data['pass_score'] ?? 1,
         ]);
 
         $this->logger->log('quiz.created', $creator, $quiz, ['title' => $quiz->title]);
@@ -78,7 +83,7 @@ class QuizService implements QuizServiceInterface
     {
         $this->logger->log('quiz.deleted', auth()->user(), null, [
             'quiz_id' => $quiz->id,
-            'title'   => $quiz->title,
+            'title' => $quiz->title,
         ]);
 
         $quiz->delete();

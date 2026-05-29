@@ -10,7 +10,12 @@ use Illuminate\Support\Facades\Password;
 
 class SetPasswordController extends Controller
 {
-    public function __construct(private readonly LoggingServiceInterface $logger) {}
+    private readonly LoggingServiceInterface $logger;
+
+    public function __construct(LoggingServiceInterface $logger)
+    {
+        $this->logger = $logger;
+    }
 
     public function setPassword(SetPasswordRequest $request): JsonResponse
     {
@@ -31,8 +36,8 @@ class SetPasswordController extends Controller
         return response()->json([
             'message' => match ($status) {
                 Password::INVALID_TOKEN => 'This link has expired or is invalid.',
-                Password::INVALID_USER  => 'No account found with this email.',
-                default                 => 'Could not set password. Please request a new link.',
+                Password::INVALID_USER => 'No account found with this email.',
+                default => 'Could not set password. Please request a new link.',
             },
         ], 422);
     }

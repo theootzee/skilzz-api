@@ -13,17 +13,22 @@ use Illuminate\Http\Request;
 
 class QuizController extends Controller
 {
-    public function __construct(private readonly QuizServiceInterface $quizService) {}
+    private readonly QuizServiceInterface $quizService;
+
+    public function __construct(QuizServiceInterface $quizService)
+    {
+        $this->quizService = $quizService;
+    }
 
     public function index(Request $request): JsonResponse
     {
-        $user       = $request->user();
+        $user = $request->user();
         $categoryId = $request->integer('category_id') ?: null;
 
         $quizzes = match (true) {
-            $user->isAdmin()  => $this->quizService->paginateAll(),
+            $user->isAdmin() => $this->quizService->paginateAll(),
             $user->isTester() => $this->quizService->paginateForTester($user),
-            default           => $this->quizService->paginateActive(12, $categoryId),
+            default => $this->quizService->paginateActive(12, $categoryId),
         };
 
         return response()->json(QuizResource::collection($quizzes)->response()->getData(true));

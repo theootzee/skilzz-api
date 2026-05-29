@@ -15,9 +15,9 @@ class StoreUserRequest extends FormRequest
     {
         return [
             'first_name' => ['required', 'string', 'max:100'],
-            'last_name'  => ['required', 'string', 'max:100'],
-            'email'      => ['required', 'email', 'unique:users,email'],
-            'role'       => ['required', 'in:admin,tester,customer'],
+            'last_name' => ['required', 'string', 'max:100'],
+            'email' => ['required', 'email', 'unique:users,email'],
+            'role' => ['required', 'in:admin,tester,customer'],
         ];
     }
 }

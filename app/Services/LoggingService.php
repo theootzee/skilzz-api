@@ -17,12 +17,12 @@ class LoggingService implements LoggingServiceInterface
         array $metadata = []
     ): void {
         ActivityLog::create([
-            'user_id'      => $user?->id,
-            'action'       => $action,
+            'user_id' => $user?->id,
+            'action' => $action,
             'subject_type' => $subject ? get_class($subject) : null,
-            'subject_id'   => $subject?->getKey(),
-            'metadata'     => $metadata ?: null,
-            'ip_address'   => Request::ip(),
+            'subject_id' => $subject?->getKey(),
+            'metadata' => $metadata ?: null,
+            'ip_address' => Request::ip(),
         ]);
     }
 }

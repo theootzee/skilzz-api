@@ -13,7 +13,12 @@ use Illuminate\Http\Request;
 
 class AttemptController extends Controller
 {
-    public function __construct(private readonly AttemptServiceInterface $attemptService) {}
+    private readonly AttemptServiceInterface $attemptService;
+
+    public function __construct(AttemptServiceInterface $attemptService)
+    {
+        $this->attemptService = $attemptService;
+    }
 
     public function start(Request $request, Quiz $quiz): JsonResponse
     {

@@ -10,12 +10,12 @@ class QuestionResource extends JsonResource
     public function toArray(Request $request): array
     {
         return [
-            'id'            => $this->id,
+            'id' => $this->id,
             'question_text' => $this->question_text,
-            'type'          => $this->type,
-            'points'        => $this->points,
-            'order'         => $this->order,
-            'answers'       => AnswerResource::collection($this->whenLoaded('answers')),
+            'type' => $this->type,
+            'points' => $this->points,
+            'order' => $this->order,
+            'answers' => AnswerResource::collection($this->whenLoaded('answers')),
         ];
     }
 }

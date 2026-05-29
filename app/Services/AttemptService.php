@@ -12,7 +12,12 @@ use Illuminate\Pagination\LengthAwarePaginator;
 
 class AttemptService implements AttemptServiceInterface
 {
-    public function __construct(private readonly LoggingServiceInterface $logger) {}
+    private readonly LoggingServiceInterface $logger;
+
+    public function __construct(LoggingServiceInterface $logger)
+    {
+        $this->logger = $logger;
+    }
 
     public function start(Quiz $quiz, User $user): QuizAttempt
     {
@@ -27,9 +32,9 @@ class AttemptService implements AttemptServiceInterface
         }
 
         $attempt = QuizAttempt::create([
-            'quiz_id'    => $quiz->id,
-            'user_id'    => $user->id,
-            'status'     => 'in_progress',
+            'quiz_id' => $quiz->id,
+            'user_id' => $user->id,
+            'status' => 'in_progress',
             'started_at' => now(),
         ]);
 
@@ -48,8 +53,8 @@ class AttemptService implements AttemptServiceInterface
 
         $attempt->answers()->delete();
 
-        $quiz     = $attempt->quiz()->with('questions.answers')->first();
-        $score    = 0;
+        $quiz = $attempt->quiz()->with('questions.answers')->first();
+        $score = 0;
         $maxScore = 0;
 
         foreach ($quiz->questions as $question) {
@@ -65,7 +70,7 @@ class AttemptService implements AttemptServiceInterface
             foreach ($selectedIds as $answerId) {
                 $attempt->answers()->create([
                     'question_id' => $question->id,
-                    'answer_id'   => $answerId,
+                    'answer_id' => $answerId,
                 ]);
             }
 
@@ -75,7 +80,8 @@ class AttemptService implements AttemptServiceInterface
                 $correctIds->contains($selectedIds->first())
             ) {
                 $score += $question->points;
-            } elseif (
+            }
+            elseif (
                 $question->type === 'multiple' &&
                 $selectedIds->sort()->values()->toArray() === $correctIds->sort()->values()->toArray()
             ) {
@@ -84,9 +90,9 @@ class AttemptService implements AttemptServiceInterface
         }
 
         $attempt->update([
-            'status'       => 'completed',
-            'score'        => $score,
-            'max_score'    => $maxScore,
+            'status' => 'completed',
+            'score' => $score,
+            'max_score' => $maxScore,
             'completed_at' => now(),
         ]);
 
@@ -94,9 +100,9 @@ class AttemptService implements AttemptServiceInterface
 
         $this->logger->log('quiz.submitted', $attempt->user, $quiz, [
             'attempt_id' => $attempt->id,
-            'score'      => $score,
-            'max_score'  => $maxScore,
-            'passed'     => $attempt->passed,
+            'score' => $score,
+            'max_score' => $maxScore,
+            'passed' => $attempt->passed,
         ]);
 
         return $attempt;
