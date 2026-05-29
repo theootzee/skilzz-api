@@ -18,7 +18,7 @@ class SetPasswordRequest extends FormRequest
             'token'                 => ['required', 'string'],
             'email'                 => ['required', 'email', 'exists:users,email'],
             'password'              => ['required', 'confirmed', Password::min(8)],
-            'password_confirmation' => ['required'],
+            'password_confirmation' => ['required', 'same_as:password'],
         ];
     }
 }

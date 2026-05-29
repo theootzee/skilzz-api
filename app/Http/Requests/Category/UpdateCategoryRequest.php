@@ -8,7 +8,7 @@ class UpdateCategoryRequest extends FormRequest
 {
     public function authorize(): bool
     {
-        return $this->user()->can('manage-users');
+        return $this->user()->can('manage-categories');
     }
 
     public function rules(): array

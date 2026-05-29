@@ -9,6 +9,7 @@ use App\Http\Requests\Category\UpdateCategoryRequest;
 use App\Http\Resources\CategoryResource;
 use App\Models\Category;
 use Illuminate\Http\JsonResponse;
+use Illuminate\Http\Request;
 
 class CategoryController extends Controller
 {
@@ -33,8 +34,10 @@ class CategoryController extends Controller
         return response()->json(new CategoryResource($updated));
     }
 
-    public function destroy(Category $category): JsonResponse
+    public function destroy(Request $request, Category $category): JsonResponse
     {
+        $request->user()->can('manage-categories') || abort(403);
+
         $this->categoryService->delete($category);
 
         return response()->json(['message' => 'Category deleted.']);

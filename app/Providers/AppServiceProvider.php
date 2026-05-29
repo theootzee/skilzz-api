@@ -42,9 +42,11 @@ class AppServiceProvider extends ServiceProvider
         Gate::policy(Quiz::class, QuizPolicy::class);
         Gate::policy(QuizAttempt::class, QuizAttemptPolicy::class);
 
+        // Admin — samo upravljanje korisnicima
         Gate::define('manage-users', fn(User $user) => $user->isAdmin());
-        Gate::define('view-all-results', fn(User $user) => $user->isAdmin());
-        Gate::define('create-quiz', fn(User $user) => $user->isAdmin() || $user->isTester());
-        Gate::define('view-admin-panel', fn(User $user) => $user->isAdmin());
+
+        // Tester — kvizovi i kategorije
+        Gate::define('manage-categories', fn(User $user) => $user->isTester());
+        Gate::define('create-quiz',       fn(User $user) => $user->isTester());
     }
 }
